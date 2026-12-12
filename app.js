@@ -98,3 +98,19 @@ function clearHistory() {
     document.getElementById("high").textContent = high;
 
 updateDashboard();
+function analyzeTrend() {
+    if (history.length < 5) {
+        return "Add at least 5 results for analysis.";
+    }
+
+    const recent = history.slice(-5);
+    const average = recent.reduce((a, b) => a + b, 0) / recent.length;
+
+    if (average < 2) {
+        return "Recent results are mostly low.";
+    } else if (average < 5) {
+        return "Recent results show a moderate average.";
+    } else {
+        return "Recent results show a high average.";
+    }
+}
