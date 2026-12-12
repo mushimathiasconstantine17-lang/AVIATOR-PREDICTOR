@@ -73,7 +73,7 @@ function updateTrendAnalysis() {
     if (history.length < 2) {
         display.textContent = "Waiting for more results...";
         return;
-    }
+updateTrendAnalysis();    }
 
     const recent = history.slice(-5);
     const average = recent.reduce((a, b) => a + b, 0) / recent.length;
