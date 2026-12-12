@@ -27,7 +27,7 @@ function addResult() {
     const input = document.getElementById("multiplier");
     const value = Number(input.value);
 
-    if (!Number.isFinite(value) || value < 1) {
+    if (!Number.isFinite(value) || value < 1 || input.value.trim() === "") {
         alert("Enter a valid multiplier of 1.00 or higher");
         return;
     }
@@ -37,6 +37,23 @@ function addResult() {
 
     input.value = "";
     updateDashboard();
+}
+
+function analyzeTrend() {
+    if (history.length < 5) {
+        return "Add at least 5 results for analysis.";
+    }
+
+    const recent = history.slice(-5);
+    const average = recent.reduce((a, b) => a + b, 0) / 5;
+
+    if (average < 2) {
+        return "Recent results show a low average.";
+    } else if (average < 5) {
+        return "Recent results show a moderate average.";
+    } else {
+        return "Recent results show a high average.";
+    }
 }
 
 function updateDashboard() {
@@ -51,41 +68,29 @@ function updateDashboard() {
         document.getElementById("result").textContent =
             "Waiting for data...";
         document.getElementById("history").innerHTML = "";
-        return;
+    } else {
+        const average = history.reduce((a, b) => a + b, 0) / total;
+
+        document.getElementById("average").textContent =
+            average.toFixed(2) + "x";
+
+        document.getElementById("highest").textContent =
+            Math.max(...history).toFixed(2) + "x";
+
+        document.getElementById("lowest").textContent =
+            Math.min(...history).toFixed(2) + "x";
+
+        document.getElementById("result").textContent =
+            analyzeTrend();
+
+        document.getElementById("history").innerHTML = "";
+
+        history.slice().reverse().forEach(value => {
+            const li = document.createElement("li");
+            li.textContent = value.toFixed(2) + "x";
+            document.getElementById("history").appendChild(li);
+        });
     }
-
-    const average = history.reduce((a, b) => a + b, 0) / total;
-    const highest = Math.max(...history);
-    const lowest = Math.min(...history);
-
-    document.getElementById("average").textContent =
-        average.toFixed(2) + "x";
-
-    document.getElementById("highest").textContent =
-        highest.toFixed(2) + "x";
-
-    document.getElementById("lowest").textContent =
-        lowest.toFixed(2) + "x";
-
-    document.getElementById("result").textContent =
-        "Historical average: " + average.toFixed(2) + "x";
-
-    document.getElementById("history").innerHTML = "";
-
-    history.slice().reverse().forEach(value => {
-        const li = document.createElement("li");
-        li.textContent = value.toFixed(2) + "x";
-        document.getElementById("history").appendChild(li);
-    });
-}
-
-function clearHistory() {
-    if (!confirm("Clear all saved results?")) return;
-
-    history = [];
-    saveHistory();
-    updateDashboard();
-}
 
     const low = history.filter(value => value < 2).length;
     const medium = history.filter(
@@ -96,21 +101,14 @@ function clearHistory() {
     document.getElementById("low").textContent = low;
     document.getElementById("medium").textContent = medium;
     document.getElementById("high").textContent = high;
+}
+
+function clearHistory() {
+    if (!confirm("Clear all saved results?")) return;
+
+    history = [];
+    saveHistory();
+    updateDashboard();
+}
 
 updateDashboard();
-function analyzeTrend() {
-    if (history.length < 5) {
-        return "Add at least 5 results for analysis.";
-    }
-
-    const recent = history.slice(-5);
-    const average = recent.reduce((a, b) => a + b, 0) / recent.length;
-
-    if (average < 2) {
-        return "Recent results are mostly low.";
-    } else if (average < 5) {
-        return "Recent results show a moderate average.";
-    } else {
-        return "Recent results show a high average.";
-    }
-}
