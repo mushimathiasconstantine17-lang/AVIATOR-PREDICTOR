@@ -1,6 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,26 +21,16 @@
 
 <section>
     <h2>Multiplier Analysis</h2>
-    <div id="result">
-        Waiting for data...
-    </div><p id="trendAnalysis">
-    Waiting for analysis...
-    </p>
+    <div id="result">Waiting for data...</div>
 </section>
-<p id="trendAnalysis">
-    Waiting for analysis...
-</p>
+
 <section>
     <h2>Add New Result</h2>
-    <input
-        type="number"
+    <input type="number"
         id="multiplier"
         placeholder="Enter multiplier e.g. 2.50"
         min="1"
-        step="0.01"
-    ><p id="trendAnalysis">
-    Waiting for analysis...
-</p>
+        step="0.01">
     <button onclick="addResult()">ADD RESULT</button>
 </section>
 
@@ -48,16 +41,18 @@
     <p>Highest: <span id="highest">0.00x</span></p>
     <p>Lowest: <span id="lowest">0.00x</span></p>
 </section>
-<h2>Trend Analysis</h2>
 
-<p>Below 2.00x: <span id="low">0</span></p>
-
-<p>Between 2.00x and 9.99x:
-<span id="medium">0</span></p>
-
-<p>10.00x and above:
-<span id="high">0</span></p>
-
+<section>
+    <h2>Trend Analysis</h2>
+    <p id="trendAnalysis">Waiting for analysis...</p>
+    <p>Below 2.00x: <span id="low">0</span></p>
+    <p>Between 2.00x and 9.99x:
+        <span id="medium">0</span>
+    </p>
+    <p>10.00x and above:
+        <span id="high">0</span>
+    </p>
+</section>
 
 <section>
     <h2>Recent History</h2>
@@ -70,20 +65,3 @@
 <script src="app.js"></script>
 </body>
 </html>
-function analyzeTrend() {
-    if (history.length < 2) {
-        return "Not enough data";
-    }
-
-    const recent = history.slice(0, 5);
-
-    const average =
-        recent.reduce((sum, value) => sum + value, 0)
-        / recent.length;
-
-    if (average >= 2) {
-        return "High multiplier trend";
-    } else {
-        return "Low multiplier trend";
-    }
-}
