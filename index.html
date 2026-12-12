@@ -1,39 +1,74 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AVIATOR PREDICTOR</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <title>AVIATOR PREDICTOR</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>AVIATOR PREDICTOR</h1>
-        <p>Crash Game Data Analysis</p>
-    </header>
+<header>
+  <h1>✈ AVIATOR PREDICTOR</h1>
+  <p>Smart Historical Analysis Dashboard</p>
+</header>
 
-    <main>
-        <section class="dashboard">
-            <h2>Analysis Dashboard</h2>
-            <p>Historical Multiplier Analysis</p>
-            <div id="result">Waiting for data...</div>
-        </section>
+<main>
+  <section class="card">
+    <h2>Multiplier Analysis</h2>
+    <div class="result" id="prediction">Waiting for data...</div>
+    <p id="confidence">Add results to begin analysis</p>
+  </section>
 
-        <section>
-            <h2>Enter Game Results</h2>
-            <input type="number" id="multiplier"
-                placeholder="Enter multiplier (e.g. 2.50)"
-                step="0.01" min="1">
-            <button onclick="addResult()">Add Result</button>
-        </section>
+  <section class="card">
+    <h2>Add New Result</h2>
+    <input type="number" id="multiplier"
+      placeholder="Enter multiplier e.g. 2.50"
+      step="0.01" min="1">
+    <button id="addBtn" type="button">ADD RESULT</button>
+  </section>
 
-        <section>
-            <h2>Historical Data</h2>
-            <ul id="history"></ul>
-        </section>
-    </main>
+  <section class="card">
+    <h2>Statistics</h2>
+    <div class="stats">
+      <div>
+        <small>Total rounds</small>
+        <h3 id="total">0</h3>
+      </div>
+      <div>
+        <small>Average</small>
+        <h3 id="average">0.00x</h3>
+      </div>
+      <div>
+        <small>Highest</small>
+        <h3 id="highest">0.00x</h3>
+      </div>
+      <div>
+        <small>Lowest</small>
+        <h3 id="lowest">0.00x</h3>
+      </div>
+    </div>
+  </section>
 
-    <script src="app.js"></script>
+  <section class="card">
+    <h2>Recent History</h2>
+    <ul id="history">
+      <li>No results yet</li>
+    </ul>
+    <button id="clearBtn" type="button" class="secondary">
+      CLEAR HISTORY
+    </button>
+  </section>
+</main>
+
+<footer>
+  <p>AVIATOR PREDICTOR | Historical Data Analysis</p>
+  <small>Statistics are not guaranteed predictions.
+  Aviator outcomes are random.</small>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
