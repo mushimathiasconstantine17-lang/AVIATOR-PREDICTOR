@@ -9,7 +9,7 @@ body {
     background: #101820;
     color: white;
 }
-
+<link rel="stylesheet" href="style.css">
 header {
     background: #e32636;
     padding: 25px 15px;
