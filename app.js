@@ -7,6 +7,10 @@ try {
     );
 
     if (!Array.isArray(history)) history = [];
+
+    history = history.filter(
+        value => Number.isFinite(value) && value >= 1
+    );
 } catch {
     history = [];
 }
@@ -32,15 +36,41 @@ function addResult() {
 }
 
 function displayResults() {
-    const list = document.getElementById("history");
-    const result = document.getElementById("result");
+    const total = history.length;
 
-    if (!list || !result) {
-        console.error("HTML elements not found!");
+    const prediction = document.getElementById("prediction");
+    const confidence = document.getElementById("confidence");
+
+    const averageElement = document.getElementById("average");
+    const totalElement = document.getElementById("total");
+    const highestElement = document.getElementById("highest");
+    const lowestElement = document.getElementById("lowest");
+
+    const list = document.getElementById("history");
+
+    list.innerHTML = "";
+
+    if (total === 0) {
+        prediction.textContent = "Waiting for data...";
+        confidence.textContent = "Add results to begin analysis";
+        list.innerHTML = "<li>No results yet</li>";
+        
+        totalElement.textContent = "0";
+        averageElement.textContent = "0.00x";
+        highestElement.textContent = "0.00x";
+        lowestElement.textContent = "0.00x";
         return;
     }
 
-    list.innerHTML = "";
+    const sum = history.reduce((a, b) => a + b, 0);
+    const average = sum / total;
+    const highest = Math.max(...history);
+    const lowest = Math.min(...history);
+
+    totalElement.textContent = total;
+    averageElement.textContent = average.toFixed(2) + "x";
+    highestElement.textContent = highest.toFixed(2) + "x";
+    lowestElement.textContent = lowest.toFixed(2) + "x";
 
     history.forEach(value => {
         const item = document.createElement("li");
@@ -48,39 +78,25 @@ function displayResults() {
         list.appendChild(item);
     });
 
-    const total = history.length;
-
-    const average = total
-        ? history.reduce((sum, value) => sum + value, 0) / total
-        : 0;
-
-    const highest = total ? Math.max(...history) : 0;
-    const lowest = total ? Math.min(...history) : 0;
-
-    result.textContent = total
-        ? `Rounds: ${total} | Average: ${average.toFixed(2)}x`
-        : "Waiting for data...";
-
-    const rounds = document.getElementById("totalRounds");
-    const avg = document.getElementById("average");
-    const high = document.getElementById("highest");
-    const low = document.getElementById("lowest");
-
-    if (rounds) rounds.textContent = total;
-    if (avg) avg.textContent = average.toFixed(2) + "x";
-    if (high) high.textContent = highest.toFixed(2) + "x";
-    if (low) low.textContent = lowest.toFixed(2) + "x";
+    prediction.textContent = "Analysis Updated";
+    confidence.textContent =
+        "Historical average: " + average.toFixed(2) + "x";
 }
 
 function clearHistory() {
-    if (!confirm("Clear all history?")) return;
+    if (!confirm("Are you sure you want to clear history?")) {
+        return;
+    }
 
     history = [];
     localStorage.removeItem("aviatorHistory");
     displayResults();
 }
 
-window.addResult = addResult;
-window.clearHistory = clearHistory;
+document.getElementById("addBtn")
+    .addEventListener("click", addResult);
 
-document.addEventListener("DOMContentLoaded", displayResults);
+document.getElementById("clearBtn")
+    .addEventListener("click", clearHistory);
+
+displayResults();
