@@ -112,3 +112,40 @@ function clearHistory() {
 }
 
 updateDashboard();
+let trendChart = null;
+
+function drawTrendChart() {
+    const canvas = document.getElementById("trendChart");
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    if (trendChart) {
+        trendChart.destroy();
+    }
+
+    trendChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: history.map((_, i) => "Round " + (i + 1)),
+            datasets: [{
+                label: "Multiplier",
+                data: history,
+                borderColor: "#e32636",
+                backgroundColor: "rgba(227,38,54,0.15)",
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
