@@ -91,7 +91,7 @@ function updateDashboard() {
             document.getElementById("history").appendChild(li);
         });
     }
-
+drawTrendChart();
     const low = history.filter(value => value < 2).length;
     const medium = history.filter(
         value => value >= 2 && value < 10
