@@ -87,4 +87,14 @@ function clearHistory() {
     updateDashboard();
 }
 
+    const low = history.filter(value => value < 2).length;
+    const medium = history.filter(
+        value => value >= 2 && value < 10
+    ).length;
+    const high = history.filter(value => value >= 10).length;
+
+    document.getElementById("low").textContent = low;
+    document.getElementById("medium").textContent = medium;
+    document.getElementById("high").textContent = high;
+
 updateDashboard();
