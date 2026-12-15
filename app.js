@@ -111,8 +111,9 @@ function clearHistory() {
     updateDashboard();
 }
 
-updateDashboard();
 let trendChart = null;
+
+updateDashboard();
 
 function drawTrendChart() {
     const canvas = document.getElementById("trendChart");
